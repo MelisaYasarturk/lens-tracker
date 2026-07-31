@@ -1,0 +1,110 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "days": "Days",
+    "day": "Day",
+    "pairs": "Pairs",
+    "yes": "Yes",
+    "no": "No",
+    "close": "Close"
+  },
+  "onboarding": {
+    "welcomeTitle": "Never forget when to replace your contact lenses.",
+    "welcomeSubtitle": "Tap once, let the app remember the rest.",
+    "getStarted": "Get Started",
+    "durationTitle": "Select Lens Duration",
+    "durationSubtitle": "Choose the duration based on your lens type. You can change this later in Settings.",
+    "notificationTitle": "Allow Notifications",
+    "notificationSubtitle": "We'll let you know when it's time to replace your lenses.",
+    "allow": "Allow",
+    "later": "Later"
+  },
+  "duration": {
+    "daily": "Daily",
+    "14days": "14 Days",
+    "30days": "30 Days",
+    "90days": "90 Days",
+    "custom": "Custom"
+  },
+  "tabs": {
+    "home": "Home",
+    "history": "History",
+    "stock": "Stock",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Contact Lens",
+    "currentDay": "Current Day",
+    "remaining": "Remaining",
+    "progress": "Progress",
+    "lastReplacement": "Last replacement",
+    "newLensButton": "I Put On New Lenses",
+    "confirmTitle": "Did you wear a new pair today?",
+    "confirmSubtitle": "Confirming will reset the counter and reschedule your reminders.",
+    "stateSafe": "Safe",
+    "stateWarning": "Replace Soon",
+    "stateExpired": "Expired",
+    "noActiveLens": "No active lens record",
+    "startFirstLens": "Start tracking your first pair",
+    "decreaseStockPrompt": "Decrease stock by one pair?",
+    "expiredDaysAgo": "Expired {{count}} days ago",
+    "todayIsLastDay": "Today is the last day",
+    "daysLeft": "{{count}} days left"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No records yet",
+    "emptySubtitle": "New lens replacements will appear here",
+    "newLensWorn": "New lenses worn",
+    "editRecord": "Edit Record",
+    "recordDate": "Date",
+    "deleteConfirmTitle": "Delete this record?",
+    "deleteConfirmSubtitle": "This action cannot be undone."
+  },
+  "stock": {
+    "title": "Stock",
+    "remainingPairs": "Remaining Pairs",
+    "lowStockWarning": "Stock is low, remember to buy new lenses",
+    "enableTracking": "Enable Stock Tracking",
+    "autoDecrease": "Auto-decrease on new lens",
+    "threshold": "Low stock threshold"
+  },
+  "settings": {
+    "title": "Settings",
+    "lensDuration": "Lens Duration",
+    "notifications": "Notifications",
+    "notificationTime": "Notification Time",
+    "widgets": "Widgets",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "language": "Language",
+    "resetData": "Reset Data",
+    "resetDataConfirm": "All data will be permanently deleted. Are you sure?",
+    "about": "About",
+    "version": "Version",
+    "customDurationLabel": "Number of days",
+    "remindDaysBefore": "Reminder days",
+    "notifyOnExpired": "Notify when expired"
+  },
+  "notifications": {
+    "fiveDaysLeftTitle": "5 days left",
+    "fiveDaysLeftBody": "You have 5 days left to replace your lenses.",
+    "oneDayLeftTitle": "1 day left",
+    "oneDayLeftBody": "You need to replace your lenses tomorrow.",
+    "todayTitle": "Last day",
+    "todayBody": "Don't forget to replace your lenses today.",
+    "expiredTitle": "Expired",
+    "expiredBody": "Your lenses have expired, please replace them soon.",
+    "lowStockTitle": "Low stock",
+    "lowStockBody": "Your lens stock is running low, remember to buy more."
+  }
+}

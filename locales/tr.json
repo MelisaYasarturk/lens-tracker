@@ -1,0 +1,110 @@
+{
+  "common": {
+    "cancel": "Vazgeç",
+    "confirm": "Onayla",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "back": "Geri",
+    "next": "Devam Et",
+    "done": "Bitti",
+    "days": "Gün",
+    "day": "Gün",
+    "pairs": "Çift",
+    "yes": "Evet",
+    "no": "Hayır",
+    "close": "Kapat"
+  },
+  "onboarding": {
+    "welcomeTitle": "Kontakt lenslerini ne zaman değiştireceğini asla unutma.",
+    "welcomeSubtitle": "Tek dokunuşla takip et, gerisini uygulamaya bırak.",
+    "getStarted": "Başla",
+    "durationTitle": "Lens Süreni Seç",
+    "durationSubtitle": "Kullandığın lens tipine göre süreyi belirle. Bunu daha sonra ayarlardan değiştirebilirsin.",
+    "notificationTitle": "Bildirimlere İzin Ver",
+    "notificationSubtitle": "Lensini değiştirme zamanı geldiğinde sana haber verelim.",
+    "allow": "İzin Ver",
+    "later": "Daha Sonra"
+  },
+  "duration": {
+    "daily": "Günlük",
+    "14days": "14 Gün",
+    "30days": "30 Gün",
+    "90days": "90 Gün",
+    "custom": "Özel"
+  },
+  "tabs": {
+    "home": "Ana Sayfa",
+    "history": "Geçmiş",
+    "stock": "Stok",
+    "settings": "Ayarlar"
+  },
+  "home": {
+    "title": "Kontakt Lens",
+    "currentDay": "Güncel Gün",
+    "remaining": "Kalan",
+    "progress": "İlerleme",
+    "lastReplacement": "Son değişim",
+    "newLensButton": "Yeni Lens Taktım",
+    "confirmTitle": "Bugün yeni bir lens mi taktın?",
+    "confirmSubtitle": "Onayladığında sayaç sıfırlanacak ve hatırlatmalar yeniden planlanacak.",
+    "stateSafe": "Güvenli",
+    "stateWarning": "Yakında Değiştir",
+    "stateExpired": "Süresi Doldu",
+    "noActiveLens": "Aktif lens kaydı yok",
+    "startFirstLens": "İlk lensini kaydetmek için başla",
+    "decreaseStockPrompt": "Stoktan bir çift düşülsün mü?",
+    "expiredDaysAgo": "{{count}} gün önce doldu",
+    "todayIsLastDay": "Bugün son gün",
+    "daysLeft": "{{count}} gün kaldı"
+  },
+  "history": {
+    "title": "Geçmiş",
+    "empty": "Henüz kayıt yok",
+    "emptySubtitle": "Yeni lens taktığında burada listelenecek",
+    "newLensWorn": "Yeni lens takıldı",
+    "editRecord": "Kaydı Düzenle",
+    "recordDate": "Tarih",
+    "deleteConfirmTitle": "Bu kaydı sil?",
+    "deleteConfirmSubtitle": "Bu işlem geri alınamaz."
+  },
+  "stock": {
+    "title": "Stok",
+    "remainingPairs": "Kalan Çift",
+    "lowStockWarning": "Stok azaldı, yeni lens almayı unutma",
+    "enableTracking": "Stok Takibini Etkinleştir",
+    "autoDecrease": "Yeni lenste otomatik azalt",
+    "threshold": "Düşük stok eşiği"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "lensDuration": "Lens Süresi",
+    "notifications": "Bildirimler",
+    "notificationTime": "Bildirim Saati",
+    "widgets": "Widget'lar",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "language": "Dil",
+    "resetData": "Verileri Sıfırla",
+    "resetDataConfirm": "Tüm veriler kalıcı olarak silinecek. Emin misin?",
+    "about": "Hakkında",
+    "version": "Sürüm",
+    "customDurationLabel": "Gün sayısı",
+    "remindDaysBefore": "Hatırlatma günleri",
+    "notifyOnExpired": "Süre dolduğunda bildir"
+  },
+  "notifications": {
+    "fiveDaysLeftTitle": "5 gün kaldı",
+    "fiveDaysLeftBody": "Lensini değiştirmek için 5 günün var.",
+    "oneDayLeftTitle": "1 gün kaldı",
+    "oneDayLeftBody": "Lensini yarın değiştirmen gerekiyor.",
+    "todayTitle": "Bugün son gün",
+    "todayBody": "Lensini bugün değiştirmeyi unutma.",
+    "expiredTitle": "Süre doldu",
+    "expiredBody": "Lensinin kullanım süresi doldu, en kısa sürede değiştir.",
+    "lowStockTitle": "Stok azaldı",
+    "lowStockBody": "Lens stokların azaldı, yenilerini almayı unutma."
+  }
+}
