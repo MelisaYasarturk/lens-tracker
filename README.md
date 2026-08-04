@@ -17,6 +17,17 @@ A production-ready **React Native (Expo, TypeScript)** mobile application to tra
 
 ---
 
+## 📱 Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/onboarding.png" width="200" />
+  <img src="docs/screenshots/home.png" width="200" />
+  <img src="docs/screenshots/settings.png" width="200" />
+  <img src="docs/screenshots/stock.png" width="200" />
+</p>
+
+---
+
 ## 🛠️ Tech Stack
 
 * **Framework:** Expo (SDK 51), Expo Router
