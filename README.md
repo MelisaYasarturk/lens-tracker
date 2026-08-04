@@ -20,10 +20,10 @@ A production-ready **React Native (Expo, TypeScript)** mobile application to tra
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/onboarding.png" width="200" />
-  <img src="docs/screenshots/home.png" width="200" />
-  <img src="docs/screenshots/settings.png" width="200" />
-  <img src="docs/screenshots/stock.png" width="200" />
+  <img src="docs/screenshots/onboarding.PNG" width="200" />
+  <img src="docs/screenshots/home.PNG" width="200" />
+  <img src="docs/screenshots/settings.PNG" width="200" />
+  <img src="docs/screenshots/stock.PNG" width="200" />
 </p>
 
 ---
