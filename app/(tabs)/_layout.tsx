@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "@/hooks/useTheme";
 
 function TabIcon({ focused, shape }: { focused: boolean; shape: "circle" | "square" | "hexagon" | "gear" }) {
-  const { colors } = useTheme();
-  const color = focused ? colors.primary : colors.tabInactive;
+  const { colors, isDark } = useTheme();
+  const color = focused ? (isDark ? colors.accent : colors.primary) : colors.tabInactive;
 
   // Simple geometric glyphs keep the tab bar dependency-free while still
   // reading clearly at small sizes; swap for an icon set (e.g. lucide) if desired.
@@ -27,13 +27,13 @@ function TabIcon({ focused, shape }: { focused: boolean; shape: "circle" | "squa
 
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: isDark ? colors.accent : colors.primary,
         tabBarInactiveTintColor: colors.tabInactive,
         tabBarStyle: {
           backgroundColor: colors.surface,

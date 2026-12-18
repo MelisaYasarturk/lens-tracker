@@ -9,7 +9,7 @@ interface SettingsSectionProps {
 }
 
 export function SettingsSection({ title, children }: SettingsSectionProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   return (
     <View style={{ marginBottom: 24 }}>
       {title && (
@@ -31,6 +31,8 @@ export function SettingsSection({ title, children }: SettingsSectionProps) {
         style={{
           backgroundColor: colors.surface,
           borderRadius: 20,
+          borderWidth: isDark ? 1 : 0,
+          borderColor: colors.border,
           overflow: "hidden",
         }}
       >
@@ -59,7 +61,7 @@ export function SettingsRow({
   onSwitchChange,
   destructive,
 }: SettingsRowProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const isSwitchRow = switchValue !== undefined;
 
   const content = (
@@ -88,7 +90,11 @@ export function SettingsRow({
         <Switch
           value={switchValue}
           onValueChange={onSwitchChange}
-          trackColor={{ false: colors.border, true: colors.primary }}
+          trackColor={{
+            false: isDark ? colors.border : colors.border,
+            true: isDark ? colors.accent : colors.primary,
+          }}
+          thumbColor={isDark ? (switchValue ? colors.background : colors.textSecondary) : undefined}
         />
       ) : (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

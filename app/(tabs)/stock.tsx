@@ -10,7 +10,7 @@ import { useSettingsStore } from "@/store/useSettingsStore";
 
 export default function StockScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const stock = useSettingsStore((s) => s.settings.stock);
   const setStockSettings = useSettingsStore((s) => s.setStockSettings);
 
@@ -31,7 +31,8 @@ export default function StockScreen() {
             <Switch
               value={stock.enabled}
               onValueChange={(value) => setStockSettings({ enabled: value })}
-              trackColor={{ false: colors.border, true: colors.primary }}
+              trackColor={{ false: colors.border, true: isDark ? colors.accent : colors.primary }}
+              thumbColor={isDark ? (stock.enabled ? colors.background : colors.textSecondary) : undefined}
             />
           </View>
         </Card>
@@ -63,7 +64,8 @@ export default function StockScreen() {
                 <Switch
                   value={stock.autoDecreaseOnReplace}
                   onValueChange={(value) => setStockSettings({ autoDecreaseOnReplace: value })}
-                  trackColor={{ false: colors.border, true: colors.primary }}
+                  trackColor={{ false: colors.border, true: isDark ? colors.accent : colors.primary }}
+                  thumbColor={isDark ? (stock.autoDecreaseOnReplace ? colors.background : colors.textSecondary) : undefined}
                 />
               </View>
             </Card>
