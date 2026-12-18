@@ -34,6 +34,10 @@ The same palette is used across the main app, notification styling and widgets. 
   <img src="docs/screenshots/home.PNG" width="200" alt="Lens Routine home screen" />
   <img src="docs/screenshots/settings.PNG" width="200" alt="Lens Routine settings" />
   <img src="docs/screenshots/stock.PNG" width="200" alt="Lens Routine stock" />
+  <img src="docs/screenshots/onboarding.PNG" width="200" />
+  <img src="docs/screenshots/home.PNG" width="200" />
+  <img src="docs/screenshots/settings.PNG" width="200" />
+  <img src="docs/screenshots/stock.PNG" width="200" />
 </p>
 
 ## Tech stack
