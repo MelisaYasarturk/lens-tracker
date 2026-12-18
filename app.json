@@ -1,33 +1,41 @@
 {
   "expo": {
-    "name": "Lens Tracker",
+    "name": "Lens Routine",
     "slug": "lens-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/branding/icon-1024.png",
     "scheme": "lenstracker",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/images/splash.png",
+      "image": "./assets/branding/adaptive-icon-foreground-1024.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0F2244"
+      "backgroundColor": "#122C4F"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.lenstracker.app",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"],
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
         "NSUserNotificationsUsageDescription": "Lens Tracker sends reminders about your contact lens replacement schedule."
       }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#0F2244"
+        "foregroundImage": "./assets/branding/adaptive-icon-foreground-1024.png",
+        "backgroundColor": "#122C4F"
       },
       "package": "com.lenstracker.app",
-      "permissions": ["RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM", "POST_NOTIFICATIONS"]
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -40,17 +48,20 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
-          "color": "#0F2244"
+          "color": "#122C4F"
         }
       ],
       "expo-localization",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash.png",
-          "backgroundColor": "#0F2244"
+          "image": "./assets/branding/adaptive-icon-foreground-1024.png",
+          "backgroundColor": "#122C4F"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true
