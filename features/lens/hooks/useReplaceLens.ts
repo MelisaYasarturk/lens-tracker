@@ -2,9 +2,8 @@ import { useState, useCallback } from "react";
 
 import { useLensStore } from "@/store/useLensStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { scheduleLensReminders, sendLowStockNotification } from "@/services/notifications";
-import { updateWidgetData } from "@/services/widget";
-import { getCardState, getCurrentDay, getRemainingDays, todayISO } from "@/utils/date";
+import { sendLowStockNotification, synchronizeLensNotifications } from "@/services/notifications";
+import { refreshWidgetData } from "@/services/widget";
 
 interface ReplaceLensOptions {
   /** Provide when logging a backdated replacement (History screen edit). */
@@ -41,19 +40,8 @@ export function useReplaceLens() {
           }
         }
 
-        // Widget snapshot
-        const currentDay = getCurrentDay(record.replacedAt);
-        const remainingDays = getRemainingDays(record.replacedAt, durationDays);
-        await updateWidgetData({
-          currentDay,
-          remainingDays,
-          totalDays: durationDays,
-          lastReplacementDate: record.replacedAt,
-          state: getCardState(remainingDays, durationDays),
-        });
-
-        // Notifications
-        await scheduleLensReminders(record.replacedAt, durationDays, settings.notifications);
+        await refreshWidgetData();
+        await synchronizeLensNotifications("cycle-change");
 
         return record;
       } finally {

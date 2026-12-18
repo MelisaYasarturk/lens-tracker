@@ -1,0 +1,12 @@
+{
+  "widgets": [
+    {
+      "name": "LensRoutineSmall",
+      "initialLayout": "widgets/LensRoutineWidgets.tsx"
+    },
+    {
+      "name": "LensRoutineHorizontal",
+      "initialLayout": "widgets/LensRoutineWidgets.tsx"
+    }
+  ]
+}

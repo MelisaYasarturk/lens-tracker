@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, Platform } from "react-native";
+import { View, Text, Platform, useWindowDimensions } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useTranslation } from "react-i18next";
 
@@ -19,6 +19,8 @@ interface EditRecordModalProps {
 export function EditRecordModal({ visible, record, onCancel, onSave }: EditRecordModalProps) {
   const { t } = useTranslation();
   const { colors, isDark } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
+  const pickerWidth = Math.min(320, Math.max(240, windowWidth - 64));
   const [selectedDate, setSelectedDate] = useState<Date>(
     record ? parseISODate(record.replacedAt) : new Date()
   );
@@ -46,7 +48,7 @@ export function EditRecordModal({ visible, record, onCancel, onSave }: EditRecor
           value={selectedDate}
           mode="date"
           display={Platform.OS === "ios" ? "spinner" : "default"}
-          style={Platform.OS === "ios" ? { height: 216, width: 320 } : undefined}
+          style={Platform.OS === "ios" ? { height: 216, width: pickerWidth } : undefined}
           maximumDate={new Date()}
           onChange={(_event, date) => {
             if (date) setSelectedDate(date);

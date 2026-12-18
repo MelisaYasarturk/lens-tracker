@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string-array name="expo_widgets_names">
+    <item>LensRoutineSmall</item>
+    <item>LensRoutineHorizontal</item>
+  </string-array>
+  <string name="lens_routine_small_display_name">Lens Routine</string>
+  <string name="lens_routine_small_description">View your contact lens countdown.</string>
+  <string name="lens_routine_horizontal_display_name">Lens Routine</string>
+  <string name="lens_routine_horizontal_description">View your contact lens countdown.</string>
+</resources>

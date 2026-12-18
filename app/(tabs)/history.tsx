@@ -11,6 +11,8 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLensStore } from "@/store/useLensStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { formatDisplayDate } from "@/utils/date";
+import { refreshWidgetData } from "@/services/widget";
+import { synchronizeLensNotifications } from "@/services/notifications";
 import type { LensRecord } from "@/types";
 
 export default function HistoryScreen() {
@@ -79,7 +81,11 @@ export default function HistoryScreen() {
         record={editing}
         onCancel={() => setEditing(null)}
         onSave={async (date) => {
-          if (editing) await updateRecord(editing.id, { replacedAt: date });
+          if (editing) {
+            await updateRecord(editing.id, { replacedAt: date });
+            await refreshWidgetData();
+            await synchronizeLensNotifications("cycle-change");
+          }
           setEditing(null);
         }}
       />
@@ -92,7 +98,11 @@ export default function HistoryScreen() {
         cancelLabel={t("common.cancel")}
         destructive
         onConfirm={async () => {
-          if (deleting) await deleteRecord(deleting.id);
+          if (deleting) {
+            await deleteRecord(deleting.id);
+            await refreshWidgetData();
+            await synchronizeLensNotifications("cycle-change");
+          }
           setDeleting(null);
         }}
         onCancel={() => setDeleting(null)}

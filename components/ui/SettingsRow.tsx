@@ -44,6 +44,7 @@ export function SettingsSection({ title, children }: SettingsSectionProps) {
 
 interface SettingsRowProps {
   label: string;
+  description?: string;
   value?: string;
   onPress?: () => void;
   isLast?: boolean;
@@ -54,6 +55,7 @@ interface SettingsRowProps {
 
 export function SettingsRow({
   label,
+  description,
   value,
   onPress,
   isLast,
@@ -76,15 +78,22 @@ export function SettingsRow({
         borderBottomColor: colors.border,
       }}
     >
-      <Text
-        style={{
-          fontSize: 15,
-          fontWeight: "500",
-          color: destructive ? colors.danger : colors.text,
-        }}
-      >
-        {label}
-      </Text>
+      <View style={{ flex: 1, paddingRight: 12 }}>
+        <Text
+          style={{
+            fontSize: 15,
+            fontWeight: "500",
+            color: destructive ? colors.danger : colors.text,
+          }}
+        >
+          {label}
+        </Text>
+        {description ? (
+          <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSecondary, marginTop: 4 }}>
+            {description}
+          </Text>
+        ) : null}
+      </View>
 
       {isSwitchRow ? (
         <Switch

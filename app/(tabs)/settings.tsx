@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Alert, Platform } from "react-native";
+import { Text, ScrollView, Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import Constants from "expo-constants";
@@ -9,11 +9,11 @@ import { SettingsSection, SettingsRow } from "@/components/ui/SettingsRow";
 import { OptionListModal } from "@/components/ui/OptionListModal";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { DurationEditModal } from "@/components/lens/DurationEditModal";
-import { TimePickerModal } from "@/components/settings/TimePickerModal";
 import { useTheme } from "@/hooks/useTheme";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useLensStore } from "@/store/useLensStore";
-import { requestNotificationPermissions, cancelAllReminders, scheduleLensReminders } from "@/services/notifications";
+import { requestNotificationPermissions, cancelAllReminders, synchronizeLensNotifications } from "@/services/notifications";
+import { refreshWidgetData } from "@/services/widget";
 import type { ThemeMode, AppLanguage } from "@/types";
 
 export default function SettingsScreen() {
@@ -27,13 +27,11 @@ export default function SettingsScreen() {
   const setDuration = useSettingsStore((s) => s.setDuration);
   const setNotificationSettings = useSettingsStore((s) => s.setNotificationSettings);
   const resetSettings = useSettingsStore((s) => s.resetSettings);
-  const currentLens = useLensStore((s) => s.currentLens);
   const resetLensData = useLensStore((s) => s.resetAll);
 
   const [durationModalVisible, setDurationModalVisible] = useState(false);
   const [themeModalVisible, setThemeModalVisible] = useState(false);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const [timeModalVisible, setTimeModalVisible] = useState(false);
   const [resetConfirmVisible, setResetConfirmVisible] = useState(false);
 
   const themeLabels: Record<ThemeMode, string> = {
@@ -45,29 +43,29 @@ export default function SettingsScreen() {
   const languageLabels: Record<AppLanguage, string> = {
     tr: "Türkçe",
     en: "English",
+    de: "Deutsch",
+    fr: "Français",
+    es: "Español",
   };
 
   const handleNotificationToggle = async (enabled: boolean) => {
     if (enabled) {
       const granted = await requestNotificationPermissions();
       await setNotificationSettings({ enabled: granted });
-      if (granted && currentLens) {
-        await scheduleLensReminders(currentLens.startedAt, currentLens.durationDays, {
-          ...settings.notifications,
-          enabled: true,
-        });
-      }
       if (!granted) {
         Alert.alert(t("settings.notifications"), t("onboarding.notificationSubtitle") ?? "");
       }
     } else {
       await setNotificationSettings({ enabled: false });
-      await cancelAllReminders();
     }
   };
 
   const handleReset = async () => {
-    await Promise.all([resetSettings(), resetLensData(), cancelAllReminders()]);
+    await resetSettings();
+    await resetLensData();
+    await cancelAllReminders();
+    await refreshWidgetData();
+    await synchronizeLensNotifications("manual");
     setResetConfirmVisible(false);
     router.replace("/(onboarding)/welcome");
   };
@@ -94,23 +92,6 @@ export default function SettingsScreen() {
             label={t("settings.notifications")}
             switchValue={settings.notifications.enabled}
             onSwitchChange={handleNotificationToggle}
-          />
-          <SettingsRow
-            label={t("settings.notificationTime")}
-            value={settings.notifications.hour}
-            onPress={() => setTimeModalVisible(true)}
-            isLast
-          />
-        </SettingsSection>
-
-        <SettingsSection>
-          <SettingsRow
-            label={t("settings.widgets")}
-            switchValue={settings.widgetsEnabled}
-            onSwitchChange={(value) => useSettingsStore.setState((s) => ({
-              settings: { ...s.settings, widgetsEnabled: value },
-            }))}
-            isLast
           />
         </SettingsSection>
 
@@ -146,7 +127,10 @@ export default function SettingsScreen() {
         visible={durationModalVisible}
         current={settings.duration}
         onClose={() => setDurationModalVisible(false)}
-        onSave={setDuration}
+        onSave={async (duration) => {
+          await setDuration(duration);
+          await synchronizeLensNotifications("settings-change");
+        }}
       />
 
       <OptionListModal<ThemeMode>
@@ -168,26 +152,13 @@ export default function SettingsScreen() {
         options={[
           { value: "tr", label: "Türkçe" },
           { value: "en", label: "English" },
+          { value: "de", label: "Deutsch" },
+          { value: "fr", label: "Français" },
+          { value: "es", label: "Español" },
         ]}
         selected={settings.language}
         onSelect={setLanguage}
         onClose={() => setLanguageModalVisible(false)}
-      />
-
-      <TimePickerModal
-        visible={timeModalVisible}
-        currentHour={settings.notifications.hour}
-        onClose={() => setTimeModalVisible(false)}
-        onSave={async (hour) => {
-          await setNotificationSettings({ hour });
-          if (currentLens) {
-            await scheduleLensReminders(currentLens.startedAt, currentLens.durationDays, {
-              ...settings.notifications,
-              hour,
-            });
-          }
-          setTimeModalVisible(false);
-        }}
       />
 
       <ConfirmDialog

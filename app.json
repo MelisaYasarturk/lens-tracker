@@ -61,7 +61,46 @@
       ],
       "@react-native-community/datetimepicker",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "groupIdentifier": "group.com.lenstracker.app",
+          "widgets": [
+            {
+              "name": "LensRoutineSmall",
+              "displayName": "Lens Routine",
+              "description": "View your contact lens countdown.",
+              "ios": {
+                "supportedFamilies": ["systemSmall"],
+                "initialLayout": "widgets/LensRoutineWidgets.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "none",
+                "initialLayout": "widgets/LensRoutineWidgets.tsx"
+              }
+            },
+            {
+              "name": "LensRoutineHorizontal",
+              "displayName": "Lens Routine",
+              "description": "View your contact lens countdown.",
+              "ios": {
+                "supportedFamilies": ["systemMedium"],
+                "initialLayout": "widgets/LensRoutineWidgets.tsx"
+              },
+              "android": {
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "resizeMode": "horizontal",
+                "initialLayout": "widgets/LensRoutineWidgets.tsx"
+              }
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

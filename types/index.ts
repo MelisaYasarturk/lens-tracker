@@ -35,13 +35,10 @@ export interface CurrentLens {
 }
 
 export type ThemeMode = "light" | "dark" | "system";
-export type AppLanguage = "tr" | "en";
+export type AppLanguage = "tr" | "en" | "de" | "fr" | "es";
 
 export interface NotificationSettings {
   enabled: boolean;
-  /** 24h format "HH:mm" */
-  hour: string;
-  remindDaysBefore: number[]; // e.g. [5, 1, 0] meaning 5 days left, 1 day left, expiry day
   notifyOnExpired: boolean;
 }
 
@@ -59,7 +56,6 @@ export interface AppSettings {
   notifications: NotificationSettings;
   stock: StockSettings;
   hasCompletedOnboarding: boolean;
-  widgetsEnabled: boolean;
 }
 
 export interface WidgetPayload {
@@ -68,4 +64,11 @@ export interface WidgetPayload {
   currentDay: number;
   lastReplacementDate: string;
   state: CardState;
+  title: string;
+  currentDayLabel: string;
+  remainingLabel: string;
+  progressLabel: string;
+  statusLabel: string;
+  noActiveLensLabel: string;
+  disabled: boolean;
 }

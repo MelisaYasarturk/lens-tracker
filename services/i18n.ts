@@ -4,22 +4,28 @@ import * as Localization from "expo-localization";
 
 import tr from "@/locales/tr.json";
 import en from "@/locales/en.json";
+import de from "@/locales/de.json";
+import fr from "@/locales/fr.json";
+import es from "@/locales/es.json";
 import type { AppLanguage } from "@/types";
 
 export const resources = {
   tr: { translation: tr },
   en: { translation: en },
+  de: { translation: de },
+  fr: { translation: fr },
+  es: { translation: es },
 };
 
-export const SUPPORTED_LANGUAGES: AppLanguage[] = ["tr", "en"];
+export const SUPPORTED_LANGUAGES: AppLanguage[] = ["tr", "en", "de", "fr", "es"];
 
-function resolveDeviceLanguage(): AppLanguage {
+export function resolveDeviceLanguage(): AppLanguage {
   const deviceLocales = Localization.getLocales();
   const deviceLangCode = deviceLocales[0]?.languageCode;
   if (deviceLangCode && SUPPORTED_LANGUAGES.includes(deviceLangCode as AppLanguage)) {
     return deviceLangCode as AppLanguage;
   }
-  return "tr";
+  return "en";
 }
 
 let initialized = false;
@@ -36,7 +42,7 @@ export function initI18n(preferredLanguage?: AppLanguage) {
   i18n.use(initReactI18next).init({
     resources,
     lng: preferredLanguage ?? resolveDeviceLanguage(),
-    fallbackLng: "tr",
+    fallbackLng: "en",
     interpolation: { escapeValue: false },
     compatibilityJSON: "v3",
   });

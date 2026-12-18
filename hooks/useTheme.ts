@@ -4,7 +4,7 @@ import { Colors, type ThemePalette } from "@/constants/theme";
 import { useSettingsStore } from "@/store/useSettingsStore";
 
 export interface UseThemeResult {
-  colors: ThemePalette;
+  colors: ThemePalette | typeof Colors.dark;
   isDark: boolean;
 }
 
