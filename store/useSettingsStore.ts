@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { AppSettings, LensDuration, ThemeMode, AppLanguage } from "@/types";
 import { getItem, setItem, StorageKeys } from "@/services/storage";
-import { changeLanguage } from "@/services/i18n";
+import { changeLanguage, resolveDeviceLanguage } from "@/services/i18n";
 import { DURATION_PRESETS } from "@/constants/theme";
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -10,8 +10,6 @@ const DEFAULT_SETTINGS: AppSettings = {
   language: "tr",
   notifications: {
     enabled: true,
-    hour: "09:00",
-    remindDaysBefore: [5, 1, 0],
     notifyOnExpired: true,
   },
   stock: {
@@ -21,8 +19,23 @@ const DEFAULT_SETTINGS: AppSettings = {
     autoDecreaseOnReplace: true,
   },
   hasCompletedOnboarding: false,
-  widgetsEnabled: true,
 };
+
+type NotificationSettingsSyncListener = () => Promise<void>;
+const notificationSettingsSyncListeners = new Set<NotificationSettingsSyncListener>();
+
+export function registerNotificationSettingsSync(listener: NotificationSettingsSyncListener) {
+  notificationSettingsSyncListeners.add(listener);
+  return () => notificationSettingsSyncListeners.delete(listener);
+}
+
+type LanguageChangeSyncListener = () => Promise<void>;
+const languageChangeSyncListeners = new Set<LanguageChangeSyncListener>();
+
+export function registerLanguageChangeSync(listener: LanguageChangeSyncListener) {
+  languageChangeSyncListeners.add(listener);
+  return () => languageChangeSyncListeners.delete(listener);
+}
 
 interface SettingsState {
   settings: AppSettings;
@@ -41,15 +54,41 @@ async function persist(settings: AppSettings) {
   await setItem(StorageKeys.SETTINGS, settings);
 }
 
+async function runSyncListeners(listeners: Set<() => Promise<void>>, label: string) {
+  await Promise.all(
+    [...listeners].map(async (listener) => {
+      try {
+        await listener();
+      } catch (error) {
+        console.warn(`[settings] ${label} synchronization failed`, error);
+      }
+    })
+  );
+}
+
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   settings: DEFAULT_SETTINGS,
   isHydrated: false,
 
   hydrate: async () => {
     const stored = await getItem<AppSettings>(StorageKeys.SETTINGS);
-    const merged = stored ? { ...DEFAULT_SETTINGS, ...stored } : DEFAULT_SETTINGS;
+    const legacyStored = stored as (AppSettings & {
+      widgetsEnabled?: boolean;
+      notifications?: AppSettings["notifications"] & { hour?: string; remindDaysBefore?: number[] };
+    }) | null;
+    const { widgetsEnabled: _legacyWidgetsEnabled, ...storedWithoutWidgetSetting } = legacyStored ?? {};
+    const legacyNotifications = legacyStored?.notifications ?? ({} as NonNullable<typeof legacyStored>["notifications"]);
+    const { hour: _legacyHour, remindDaysBefore: _legacyReminderDays, ...storedNotifications } = legacyNotifications;
+    const merged = stored
+      ? {
+          ...DEFAULT_SETTINGS,
+          ...storedWithoutWidgetSetting,
+          notifications: { ...DEFAULT_SETTINGS.notifications, ...storedNotifications },
+        }
+      : { ...DEFAULT_SETTINGS, language: resolveDeviceLanguage() };
     set({ settings: merged, isHydrated: true });
     await changeLanguage(merged.language);
+    await persist(merged);
   },
 
   setDuration: async (duration) => {
@@ -69,6 +108,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ settings: next });
     await persist(next);
     await changeLanguage(language);
+    await runSyncListeners(languageChangeSyncListeners, "Language");
   },
 
   setNotificationSettings: async (partial) => {
@@ -78,6 +118,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     };
     set({ settings: next });
     await persist(next);
+    await runSyncListeners(notificationSettingsSyncListeners, "Notification");
   },
 
   setStockSettings: async (partial) => {

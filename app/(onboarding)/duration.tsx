@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text } from "react-native";
+import { View, Text, KeyboardAvoidingView, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
@@ -29,29 +29,34 @@ export default function DurationScreen() {
 
   return (
     <Screen edges={["top", "bottom", "left", "right"]}>
-      <View style={{ flex: 1, paddingTop: 24 }}>
-        <Text style={{ fontSize: 26, fontWeight: "800", color: colors.text, marginBottom: 8 }}>
-          {t("onboarding.durationTitle")}
-        </Text>
-        <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 28, lineHeight: 20 }}>
-          {t("onboarding.durationSubtitle")}
-        </Text>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <View style={{ flex: 1, paddingTop: 24 }}>
+          <Text style={{ fontSize: 26, fontWeight: "800", color: colors.text, marginBottom: 8 }}>
+            {t("onboarding.durationTitle")}
+          </Text>
+          <Text style={{ fontSize: 14, color: colors.textSecondary, marginBottom: 28, lineHeight: 20 }}>
+            {t("onboarding.durationSubtitle")}
+          </Text>
 
-        <DurationSelector
-          selectedPreset={preset}
-          customDays={preset === "custom" ? days : undefined}
-          onSelect={(p, d) => {
-            setPreset(p);
-            setDays(d);
-          }}
-        />
+          <DurationSelector
+            selectedPreset={preset}
+            customDays={preset === "custom" ? days : undefined}
+            onSelect={(p, d) => {
+              setPreset(p);
+              setDays(d);
+            }}
+          />
 
-        <View style={{ flex: 1 }} />
+          <View style={{ flex: 1 }} />
 
-        <View style={{ paddingBottom: 24 }}>
-          <Button label={t("common.next")} onPress={handleContinue} disabled={!canContinue} />
+          <View style={{ paddingBottom: 24 }}>
+            <Button label={t("common.next")} onPress={handleContinue} disabled={!canContinue} />
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }

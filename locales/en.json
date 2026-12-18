@@ -80,8 +80,6 @@
     "title": "Settings",
     "lensDuration": "Lens Duration",
     "notifications": "Notifications",
-    "notificationTime": "Notification Time",
-    "widgets": "Widgets",
     "theme": "Theme",
     "themeLight": "Light",
     "themeDark": "Dark",
@@ -92,7 +90,6 @@
     "about": "About",
     "version": "Version",
     "customDurationLabel": "Number of days",
-    "remindDaysBefore": "Reminder days",
     "notifyOnExpired": "Notify when expired"
   },
   "notifications": {
@@ -105,6 +102,26 @@
     "expiredTitle": "Expired",
     "expiredBody": "Your lenses have expired, please replace them soon.",
     "lowStockTitle": "Low stock",
-    "lowStockBody": "Your lens stock is running low, remember to buy more."
+    "lowStockBody": "Your lens stock is running low, remember to buy more.",
+    "dailyRemovalTitle": "Remove your lenses",
+    "dailyRemovalBody": "Don't forget to remove your lenses. Take good care of your eyes! 💙",
+    "countdown14Title": "14 days left",
+    "countdown14Body": "Two weeks left until you need to replace your lenses.",
+    "countdown7Title": "7 days left",
+    "countdown7Body": "One week left until you need to replace your lenses.",
+    "countdown5Title": "5 days left",
+    "countdown5Body": "Your lens replacement is coming up. 5 days left.",
+    "countdown3Title": "3 days left",
+    "countdown3Body": "Only 3 days left until you need to replace your lenses.",
+    "countdown2Title": "2 days left",
+    "countdown2Body": "2 days until your lens replacement. Be prepared!",
+    "countdown1Title": "1 day left",
+    "countdown1Body": "Tomorrow is time to replace your lenses.",
+    "replacementDayMorningTitle": "Lens replacement day",
+    "replacementDayMorningBody": "Today is the day to replace your lenses. Start your new cycle!",
+    "replacementDayEveningTitle": "Lens replacement day",
+    "replacementDayEveningBody": "Today was your lens replacement day. Don't forget to start a new cycle.",
+    "overdueTitle": "Lenses overdue",
+    "overdueBody": "Your lenses are overdue. Please replace them and start a new cycle."
   }
 }

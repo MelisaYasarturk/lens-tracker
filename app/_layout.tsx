@@ -2,6 +2,7 @@ import "react-native-gesture-handler";
 import "@/global.css";
 
 import React, { useEffect, useState } from "react";
+import { AppState } from "react-native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -11,7 +12,12 @@ import { I18nextProvider } from "react-i18next";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useLensStore } from "@/store/useLensStore";
 import i18n, { initI18n } from "@/services/i18n";
-import { ensureNotificationChannel } from "@/services/notifications";
+import {
+  ensureNotificationChannel,
+  subscribeToNotificationResponses,
+  synchronizeLensNotifications,
+} from "@/services/notifications";
+import { refreshWidgetData } from "@/services/widget";
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   /* no-op: already hidden or not supported on this platform */
@@ -30,6 +36,7 @@ export default function RootLayout() {
     async function bootstrap() {
       initI18n();
       await Promise.all([settingsHydrate(), lensHydrate(), ensureNotificationChannel()]);
+      await Promise.all([synchronizeLensNotifications("startup"), refreshWidgetData()]);
       setAppReady(true);
     }
     bootstrap();
@@ -51,6 +58,23 @@ export default function RootLayout() {
       router.replace("/(tabs)");
     }
   }, [appReady, isSettingsHydrated, settings.hasCompletedOnboarding, segments, router]);
+
+  useEffect(() => {
+    if (!appReady) return;
+    const foregroundSubscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        void synchronizeLensNotifications("foreground");
+        void refreshWidgetData();
+      }
+    });
+    const responseSubscription = subscribeToNotificationResponses(() => {
+      router.replace("/(tabs)");
+    });
+    return () => {
+      foregroundSubscription.remove();
+      responseSubscription.remove();
+    };
+  }, [appReady, router]);
 
   if (!appReady) return null;
 

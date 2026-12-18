@@ -80,8 +80,6 @@
     "title": "Ayarlar",
     "lensDuration": "Lens Süresi",
     "notifications": "Bildirimler",
-    "notificationTime": "Bildirim Saati",
-    "widgets": "Widget'lar",
     "theme": "Tema",
     "themeLight": "Açık",
     "themeDark": "Koyu",
@@ -92,7 +90,6 @@
     "about": "Hakkında",
     "version": "Sürüm",
     "customDurationLabel": "Gün sayısı",
-    "remindDaysBefore": "Hatırlatma günleri",
     "notifyOnExpired": "Süre dolduğunda bildir"
   },
   "notifications": {
@@ -105,6 +102,26 @@
     "expiredTitle": "Süre doldu",
     "expiredBody": "Lensinin kullanım süresi doldu, en kısa sürede değiştir.",
     "lowStockTitle": "Stok azaldı",
-    "lowStockBody": "Lens stokların azaldı, yenilerini almayı unutma."
+    "lowStockBody": "Lens stokların azaldı, yenilerini almayı unutma.",
+    "dailyRemovalTitle": "Lenslerini çıkar",
+    "dailyRemovalBody": "Lenslerini çıkarmayı unutma. Gözlerine iyi bak! 💙",
+    "countdown14Title": "14 gün kaldı",
+    "countdown14Body": "Lenslerini değiştirmene 2 hafta kaldı.",
+    "countdown7Title": "7 gün kaldı",
+    "countdown7Body": "Lenslerini değiştirmene 1 hafta kaldı.",
+    "countdown5Title": "5 gün kaldı",
+    "countdown5Body": "Lens değişim zamanın yaklaşıyor. 5 gün kaldı.",
+    "countdown3Title": "3 gün kaldı",
+    "countdown3Body": "Lenslerini değiştirmene sadece 3 gün kaldı.",
+    "countdown2Title": "2 gün kaldı",
+    "countdown2Body": "Lens değişimine 2 gün kaldı. Hazırlıklı ol!",
+    "countdown1Title": "1 gün kaldı",
+    "countdown1Body": "Yarın lenslerini değiştirme zamanı!",
+    "replacementDayMorningTitle": "Lens değişim günü",
+    "replacementDayMorningBody": "Bugün lenslerini değiştirme günü. Yeni döngünü başlatmayı unutma.",
+    "replacementDayEveningTitle": "Lens değişim günü",
+    "replacementDayEveningBody": "Bugün lens değişim günündü. Yeni döngünü başlatmayı unutma.",
+    "overdueTitle": "Lens süresi geçti",
+    "overdueBody": "Lenslerinin kullanım süresi geçti. Lütfen değiştirip yeni bir döngü başlat."
   }
 }

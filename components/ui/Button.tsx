@@ -50,8 +50,14 @@ export function Button({
       : "transparent";
 
   const textColor =
-    variant === "primary" || variant === "danger"
-      ? "#FFFFFF"
+    variant === "primary"
+      ? isDark
+        ? "#122C4F"
+        : colors.background
+      : variant === "danger"
+      ? isDark
+        ? "#122C4F"
+        : colors.background
       : variant === "secondary"
       ? colors.primary
       : colors.primary;

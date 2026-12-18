@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import Animated, { FadeInDown, FadeIn } from "react-native-reanimated";
@@ -7,6 +7,7 @@ import Animated, { FadeInDown, FadeIn } from "react-native-reanimated";
 import { Screen } from "@/components/ui/Screen";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/hooks/useTheme";
+import { LensIllustration } from "@/components/brand/LensIllustration";
 
 export default function WelcomeScreen() {
   const { t } = useTranslation();
@@ -20,26 +21,8 @@ export default function WelcomeScreen() {
           entering={FadeIn.duration(500)}
           style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
         >
-          <View
-            style={{
-              width: 160,
-              height: 160,
-              borderRadius: 80,
-              backgroundColor: `${colors.primary}12`,
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: 40,
-            }}
-          >
-            <View
-              style={{
-                width: 96,
-                height: 96,
-                borderRadius: 48,
-                borderWidth: 6,
-                borderColor: colors.primary,
-              }}
-            />
+          <View style={{ width: 160, height: 160, marginBottom: 40 }}>
+            <LensIllustration colors={colors} />
           </View>
         </Animated.View>
 

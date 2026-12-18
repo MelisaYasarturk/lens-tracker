@@ -9,7 +9,7 @@ interface SettingsSectionProps {
 }
 
 export function SettingsSection({ title, children }: SettingsSectionProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   return (
     <View style={{ marginBottom: 24 }}>
       {title && (
@@ -29,8 +29,10 @@ export function SettingsSection({ title, children }: SettingsSectionProps) {
       )}
       <View
         style={{
-          backgroundColor: colors.surface,
+          backgroundColor: isDark ? colors.surfaceSecondary : colors.surface,
           borderRadius: 20,
+          borderWidth: isDark ? 1 : 0,
+          borderColor: colors.border,
           overflow: "hidden",
         }}
       >
@@ -42,6 +44,7 @@ export function SettingsSection({ title, children }: SettingsSectionProps) {
 
 interface SettingsRowProps {
   label: string;
+  description?: string;
   value?: string;
   onPress?: () => void;
   isLast?: boolean;
@@ -52,6 +55,7 @@ interface SettingsRowProps {
 
 export function SettingsRow({
   label,
+  description,
   value,
   onPress,
   isLast,
@@ -59,7 +63,7 @@ export function SettingsRow({
   onSwitchChange,
   destructive,
 }: SettingsRowProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const isSwitchRow = switchValue !== undefined;
 
   const content = (
@@ -74,21 +78,32 @@ export function SettingsRow({
         borderBottomColor: colors.border,
       }}
     >
-      <Text
-        style={{
-          fontSize: 15,
-          fontWeight: "500",
-          color: destructive ? colors.danger : colors.text,
-        }}
-      >
-        {label}
-      </Text>
+      <View style={{ flex: 1, paddingRight: 12 }}>
+        <Text
+          style={{
+            fontSize: 15,
+            fontWeight: "500",
+            color: destructive ? colors.danger : colors.text,
+          }}
+        >
+          {label}
+        </Text>
+        {description ? (
+          <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSecondary, marginTop: 4 }}>
+            {description}
+          </Text>
+        ) : null}
+      </View>
 
       {isSwitchRow ? (
         <Switch
           value={switchValue}
           onValueChange={onSwitchChange}
-          trackColor={{ false: colors.border, true: colors.primary }}
+          trackColor={{
+            false: isDark ? colors.surfaceSecondary : colors.border,
+            true: isDark ? colors.accent : colors.primary,
+          }}
+          thumbColor={isDark ? (switchValue ? "#FBF9E4" : "#8FA7C0") : undefined}
         />
       ) : (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

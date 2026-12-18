@@ -14,11 +14,12 @@ interface LensCountdownCardProps {
 
 export function LensCountdownCard({ countdown }: LensCountdownCardProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { currentDay, remainingDays, totalDays, progress, state } = countdown;
 
   const stateColor =
     state === "expired" ? colors.danger : state === "warning" ? colors.warning : colors.success;
+  const stateTextColor = state === "safe" ? colors.successText : stateColor;
 
   const stateLabel =
     state === "expired"
@@ -50,13 +51,13 @@ export function LensCountdownCard({ countdown }: LensCountdownCardProps) {
           </Text>
           <View
             style={{
-              backgroundColor: `${stateColor}1A`,
+              backgroundColor: state === "safe" && isDark ? colors.success : `${stateColor}1A`,
               paddingHorizontal: 12,
               paddingVertical: 6,
               borderRadius: 999,
             }}
           >
-            <Text style={{ color: stateColor, fontSize: 12, fontWeight: "700" }}>
+            <Text style={{ color: state === "safe" && isDark ? "#122C4F" : stateTextColor, fontSize: 12, fontWeight: "700" }}>
               {stateLabel}
             </Text>
           </View>
@@ -80,7 +81,7 @@ export function LensCountdownCard({ countdown }: LensCountdownCardProps) {
             <Text style={{ fontSize: 13, color: colors.textSecondary, marginBottom: 4 }}>
               {t("home.remaining")}
             </Text>
-            <Text style={{ fontSize: 18, fontWeight: "700", color: stateColor }}>
+            <Text style={{ fontSize: 18, fontWeight: "700", color: stateTextColor }}>
               {remainingLabel}
             </Text>
           </View>
