@@ -29,7 +29,7 @@ export function SettingsSection({ title, children }: SettingsSectionProps) {
       )}
       <View
         style={{
-          backgroundColor: colors.surface,
+          backgroundColor: isDark ? colors.surfaceSecondary : colors.surface,
           borderRadius: 20,
           borderWidth: isDark ? 1 : 0,
           borderColor: colors.border,
@@ -91,10 +91,10 @@ export function SettingsRow({
           value={switchValue}
           onValueChange={onSwitchChange}
           trackColor={{
-            false: isDark ? colors.border : colors.border,
+            false: isDark ? colors.surfaceSecondary : colors.border,
             true: isDark ? colors.accent : colors.primary,
           }}
-          thumbColor={isDark ? (switchValue ? colors.background : colors.textSecondary) : undefined}
+          thumbColor={isDark ? (switchValue ? "#FBF9E4" : "#8FA7C0") : undefined}
         />
       ) : (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

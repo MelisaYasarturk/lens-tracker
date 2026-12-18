@@ -14,7 +14,7 @@ interface LensCountdownCardProps {
 
 export function LensCountdownCard({ countdown }: LensCountdownCardProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { currentDay, remainingDays, totalDays, progress, state } = countdown;
 
   const stateColor =
@@ -50,13 +50,13 @@ export function LensCountdownCard({ countdown }: LensCountdownCardProps) {
           </Text>
           <View
             style={{
-              backgroundColor: `${stateColor}1A`,
+              backgroundColor: state === "safe" && isDark ? colors.success : `${stateColor}1A`,
               paddingHorizontal: 12,
               paddingVertical: 6,
               borderRadius: 999,
             }}
           >
-            <Text style={{ color: stateColor, fontSize: 12, fontWeight: "700" }}>
+            <Text style={{ color: state === "safe" && isDark ? "#122C4F" : stateColor, fontSize: 12, fontWeight: "700" }}>
               {stateLabel}
             </Text>
           </View>

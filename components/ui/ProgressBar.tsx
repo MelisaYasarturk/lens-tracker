@@ -18,7 +18,7 @@ interface ProgressBarProps {
 }
 
 export function ProgressBar({ progress, state, height = 10 }: ProgressBarProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const widthPercent = useSharedValue(0);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export function ProgressBar({ progress, state, height = 10 }: ProgressBarProps) 
       style={{
         height,
         borderRadius: Radius.pill,
-        backgroundColor: colors.border,
+        backgroundColor: isDark ? colors.surfaceSecondary : colors.border,
         overflow: "hidden",
         width: "100%",
       }}

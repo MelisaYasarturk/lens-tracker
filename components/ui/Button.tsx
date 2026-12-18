@@ -52,11 +52,11 @@ export function Button({
   const textColor =
     variant === "primary"
       ? isDark
-        ? colors.background
+        ? "#122C4F"
         : colors.background
       : variant === "danger"
       ? isDark
-        ? colors.background
+        ? "#122C4F"
         : colors.background
       : variant === "secondary"
       ? colors.primary

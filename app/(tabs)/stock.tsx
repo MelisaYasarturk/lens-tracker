@@ -31,8 +31,8 @@ export default function StockScreen() {
             <Switch
               value={stock.enabled}
               onValueChange={(value) => setStockSettings({ enabled: value })}
-              trackColor={{ false: colors.border, true: isDark ? colors.accent : colors.primary }}
-              thumbColor={isDark ? (stock.enabled ? colors.background : colors.textSecondary) : undefined}
+              trackColor={{ false: isDark ? colors.surfaceSecondary : colors.border, true: isDark ? colors.accent : colors.primary }}
+              thumbColor={isDark ? (stock.enabled ? "#FBF9E4" : "#8FA7C0") : undefined}
             />
           </View>
         </Card>
@@ -64,8 +64,8 @@ export default function StockScreen() {
                 <Switch
                   value={stock.autoDecreaseOnReplace}
                   onValueChange={(value) => setStockSettings({ autoDecreaseOnReplace: value })}
-                  trackColor={{ false: colors.border, true: isDark ? colors.accent : colors.primary }}
-                  thumbColor={isDark ? (stock.autoDecreaseOnReplace ? colors.background : colors.textSecondary) : undefined}
+                  trackColor={{ false: isDark ? colors.surfaceSecondary : colors.border, true: isDark ? colors.accent : colors.primary }}
+                  thumbColor={isDark ? (stock.autoDecreaseOnReplace ? "#FBF9E4" : "#8FA7C0") : undefined}
                 />
               </View>
             </Card>
