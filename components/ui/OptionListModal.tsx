@@ -54,12 +54,12 @@ export function OptionListModal<T extends string>({
                 style={{
                   fontSize: 15,
                   fontWeight: "600",
-                  color: isSelected ? "#FFFFFF" : colors.text,
+                  color: isSelected ? colors.background : colors.text,
                 }}
               >
                 {option.label}
               </Text>
-              {isSelected && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#FFFFFF" }} />}
+              {isSelected && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.background }} />}
             </Pressable>
           );
         })}

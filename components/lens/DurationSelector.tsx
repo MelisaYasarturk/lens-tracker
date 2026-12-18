@@ -52,7 +52,7 @@ export function DurationSelector({ selectedPreset, customDays, onSelect }: Durat
               style={{
                 fontSize: 16,
                 fontWeight: "600",
-                color: isSelected ? "#FFFFFF" : colors.text,
+                color: isSelected ? colors.background : colors.text,
               }}
             >
               {t(`duration.${preset}`)}

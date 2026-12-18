@@ -2,34 +2,34 @@ import type { LensDurationPreset } from "@/types";
 
 export const Colors = {
   light: {
-    primary: "#0F2244",
-    accent: "#334C7D",
-    background: "#F6F7FB",
+    primary: "#122C4F",
+    accent: "#5B88B2",
+    background: "#FBF9E4",
     surface: "#FFFFFF",
-    success: "#22C55E",
-    warning: "#F59E0B",
-    danger: "#EF4444",
-    text: "#111827",
-    textSecondary: "#6B7280",
-    border: "#E5E7EB",
-    tabInactive: "#9CA3AF",
+    success: "#DCF4A2",
+    warning: "#9A6700",
+    danger: "#B42318",
+    text: "#122C4F",
+    textSecondary: "#536B84",
+    border: "#D9D7C5",
+    tabInactive: "#7A8FA5",
   },
   dark: {
-    primary: "#3B5A94",
-    accent: "#5A78B0",
-    background: "#111827",
-    surface: "#1F2937",
-    success: "#22C55E",
-    warning: "#F59E0B",
-    danger: "#EF4444",
-    text: "#F9FAFB",
-    textSecondary: "#9CA3AF",
-    border: "#374151",
-    tabInactive: "#6B7280",
+    primary: "#FBF9E4",
+    accent: "#5B88B2",
+    background: "#122C4F",
+    surface: "#1B3A63",
+    success: "#DCF4A2",
+    warning: "#F5B84A",
+    danger: "#FF8A80",
+    text: "#FBF9E4",
+    textSecondary: "#B9C9D8",
+    border: "#31557C",
+    tabInactive: "#91A8BD",
   },
 } as const;
 
-export type ThemePalette = typeof Colors.light;
+export type ThemePalette = (typeof Colors)[keyof typeof Colors];
 
 export const Spacing = {
   xs: 4,
@@ -50,14 +50,14 @@ export const Radius = {
 
 export const Shadow = {
   card: {
-    shadowColor: "#0F2244",
+    shadowColor: "#122C4F",
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
     shadowRadius: 24,
     elevation: 4,
   },
   button: {
-    shadowColor: "#0F2244",
+    shadowColor: "#122C4F",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 12,
